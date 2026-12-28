@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from hermes_antigravity_bridge import DEFAULT_KANBAN_URL, load_plugin_config, validate_kanban_url
+from . import DEFAULT_KANBAN_URL, load_plugin_config, validate_kanban_url
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:

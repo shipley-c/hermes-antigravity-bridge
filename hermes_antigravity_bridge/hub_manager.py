@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Any, Iterator
 
-from hermes_antigravity_bridge import PLUGIN_ID, load_plugin_config
+from . import PLUGIN_ID, load_plugin_config
 
 _TOKEN_RE = re.compile(
     r"https?://(?:127\.0\.0\.1|localhost):(\d+)/(?:[^\s#]*)?#t=([A-Za-z0-9._~%+/=-]+)"

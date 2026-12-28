@@ -19,12 +19,7 @@ def get_hermes_home() -> Path:
     raw = os.environ.get("HERMES_HOME", "").strip()
     if raw:
         return Path(raw).expanduser()
-    try:
-        from hermes_constants import get_hermes_home as _get_hermes_home
-
-        return Path(_get_hermes_home())
-    except Exception:
-        return Path.home() / ".hermes"
+    return Path.home() / ".hermes"
 
 
 def default_workspace_dir() -> str:
@@ -54,14 +49,6 @@ def validate_kanban_url(raw: str) -> str:
 
 
 def _read_yaml_config(hermes_home: Path) -> dict[str, Any]:
-    try:
-        from hermes_cli.config import load_config
-
-        cfg = load_config()
-        if isinstance(cfg, dict):
-            return cfg
-    except Exception:
-        pass
     cfg_path = hermes_home / "config.yaml"
     if cfg_path.is_file():
         try:
@@ -152,10 +139,10 @@ def _env_first(*names: str) -> str:
 
 def load_plugin_config(overrides: dict[str, Any] | None = None) -> dict[str, Any]:
     """Load merged config with precedence: defaults < config.yaml < HERMES_AGY_BRIDGE_* env < overrides."""
-    hermes_home = get_hermes_home()
+    ov = {k: v for k, v in (overrides or {}).items() if v is not None}
+    hermes_home = Path(str(ov["hermes_home"])).expanduser() if ov.get("hermes_home") else get_hermes_home()
     raw_cfg = _read_yaml_config(hermes_home)
     settings = _extract_plugin_settings(raw_cfg)
-    ov = {k: v for k, v in (overrides or {}).items() if v is not None}
 
     agy_bin_explicit = bool(ov.get("agy_bin") or _env_first("HERMES_AGY_BRIDGE_BIN") or settings.get("agy_bin"))
     agy_bin = ov.get("agy_bin") if "agy_bin" in ov else (_env_first("HERMES_AGY_BRIDGE_BIN") or settings.get("agy_bin") or "")

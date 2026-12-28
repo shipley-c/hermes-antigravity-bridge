@@ -111,10 +111,11 @@ Precedence for plugin settings is `defaults < config.yaml < HERMES_AGY_BRIDGE_* 
 ## Testing
 
 ```bash
-pytest -v tests/test_proxy_rewrite.py tests/test_hub_manager.py
+pytest --rootdir=tests -v tests/test_proxy_rewrite.py tests/test_hub_manager.py
 env -u PYTHONPATH ~/.hermes/hermes-agent/venv/bin/python -m unittest discover -s tests -p test_plugin_api.py -v
+PYTHONPATH=~/.hermes/hermes-agent ~/.hermes/hermes-agent/venv/bin/python -m unittest discover -s tests -p test_sdk_cli.py -v
 node --test tests/test_kanban_mcp.mjs
-hermes plugins validate .
+hermes plugins validate . --require-sdk --install-deps
 ```
 
 ## Security Notes

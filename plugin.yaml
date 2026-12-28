@@ -1,6 +1,6 @@
 name: hermes-antigravity-bridge
 version: 0.1.0
-description: Embed Google Antigravity (agy --hub) in the Hermes Agent UI and bridge Antigravity to the local Hermes Kanban HTTP API.
+description: Embed the official Google Antigravity (agy --hub) web UI as-is (TOS-compliant) inside Hermes Agent, plus a lightweight 3-tool local Kanban MCP over gateway.sock that avoids ~10k+ token schema overhead.
 author: shipley-c
 homepage: https://github.com/shipley-c/hermes-antigravity-bridge
 config_schema:

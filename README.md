@@ -1,6 +1,16 @@
 # hermes-antigravity-bridge
 
+![Google Antigravity Bridge](docs/banner.png)
+
 A Hermes Agent community plugin that embeds **Google Antigravity** (`agy --hub`) directly inside the Hermes Agent UI and connects Antigravity to the local **Hermes Kanban HTTP API** on the same Linux machine.
+
+## Why This Architecture?
+
+### Why embed the stock `agy --hub` web UI as-is? (Terms of Service)
+This plugin intentionally embeds Google Antigravity's official first-party `agy --hub` interface **unchanged** via a local reverse proxy rather than building a custom chat frontend, reverse-engineering internal endpoints, or extracting/reusing Antigravity OAuth credentials in third-party code. All authentication, session state, and model calls stay strictly inside Google's official `agy` runtime in compliance with Antigravity's Terms of Service.
+
+### Why a custom thin Kanban MCP instead of Hermes's built-in Kanban MCP?
+Hermes's bundled Kanban MCP registers a large set of per-action tool schemas that add substantial baseline context overhead (~10k+ tokens of tool definitions) to **every** Antigravity chat before the first message. By contrast, `mcp/hermes-kanban-mcp.mjs` exposes just **3 compact tools** (`kanban_read`, `kanban_write`, `kanban_file`) paired with an on-demand `kanban://api-reference` MCP resource and the `hermes-kanban` skill. That covers the entire `/api/plugins/kanban/*` HTTP API at a fraction of the context cost, authenticated over `$HERMES_HOME/gateway.sock` using single-use `native-http` tickets with zero static tokens.
 
 ## What It Includes
 
@@ -45,6 +55,10 @@ hermes plugins enable hermes-antigravity-bridge
 ```
 
 After enabling `hermes-antigravity-bridge`, restart the Hermes gateway/webapp (`systemctl --user restart hermes-gateway`) or open **Capabilities / Hermes Market → Plugins** in the UI to enable the desktop half (`hermes-antigravity-bridge`).
+
+### First-Time Sign-In (Headless / Remote Web UI)
+
+Because `agy --hub` runs on the Linux host, Google's default OAuth callback expects a local browser on that machine (`127.0.0.1`). When accessing Hermes remotely via a web browser, click Antigravity's **"Trouble signing in?"** link to complete login in an external browser (or sign in once via a local browser / SSH port-forward on the Linux host). Once signed in, subsequent sessions stay authenticated inside the `agy` runtime.
 
 ## Configuring the Kanban MCP Bridge for Antigravity
 

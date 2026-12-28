@@ -1,0 +1,7 @@
+{
+  "name": "hermes-antigravity-bridge",
+  "label": "Google Antigravity",
+  "description": "Embed Google Antigravity (agy --hub) inside Hermes and connect it to the local Hermes Kanban API",
+  "version": "0.1.0",
+  "api": "plugin_api.py"
+}

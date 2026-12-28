@@ -1,0 +1,27 @@
+name: hermes-antigravity-bridge
+version: 0.1.0
+description: Embed Google Antigravity (agy --hub) in the Hermes Agent UI and bridge Antigravity to the local Hermes Kanban HTTP API.
+author: shipley-c
+homepage: https://github.com/shipley-c/hermes-antigravity-bridge
+config_schema:
+  agy_bin:
+    type: str
+    description: Optional explicit path to the agy binary (auto-detected if omitted).
+  hub_port:
+    type: int
+    description: Local loopback port for agy --hub (default 4400).
+  workspace_dir:
+    type: str
+    description: Primary workspace directory passed via --add-dir to agy --hub (default ~/projects if present, else ~).
+  extra_dirs:
+    type: list
+    description: Optional additional workspace directories passed via --add-dir.
+  auto_start:
+    type: bool
+    description: Automatically start agy --hub when opening the Google Antigravity view in Hermes (default true).
+  kanban_url:
+    type: str
+    description: Optional override URL for the local Hermes Kanban HTTP API (auto-discovered via gateway.sock by default).
+  gemini_config_dir:
+    type: str
+    description: Antigravity config directory where mcp_config.json and skills/ live (default ~/.gemini/config).
